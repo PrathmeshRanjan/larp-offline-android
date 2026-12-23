@@ -23,6 +23,15 @@ The suite checks WAV identity, clock preservation, retry, replay, model-output
 validation, abstention, review and effect recovery. The tests use stand-ins
 for speech or language-model workers and Android system delivery.
 
+## Public checkout verification
+
+A fresh anonymous checkout passed 24 Flutter tests, five native Java suites,
+and Flutter static analysis. Both Android APKs built and passed signature
+verification. Their manifests disable backup and omit Internet permission. The
+public Maya checkpoint was repacked on the host, and all eight model and
+tokenizer files matched the original SHA-256 pins byte for byte. Phone results
+in the benchmark report come from the earlier hardware runs.
+
 ## Model and runtime sources
 
 The [asset lock](app/tool/larp_stt/model-lock.json) lists relative paths,
@@ -131,7 +140,7 @@ for file in model.safetensors config.json tokenizer.json tokenizer_config.json; 
   curl -fL --retry 2 "$MAYA_SOURCE/$file" -o "$LAB/maya-source/$file" || break
 done
 python3 -m venv "$LAB/maya-env"
-"$LAB/maya-env/bin/python" -m pip install numpy onnx==1.19.1
+"$LAB/maya-env/bin/python" -m pip install numpy==2.5.5 onnx==1.19.1
 "$LAB/maya-env/bin/python" tools/repack-maya.py \
   "$LAB/maya-source" /path/to/extracted-sherpa-qwen3-asr "$LAB/assets/maya-int8"
 python3 app/tool/larp_stt/lab.py provision --package ai.larp.localspeech --lab "$LAB" maya
