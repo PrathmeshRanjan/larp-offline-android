@@ -1,0 +1,102 @@
+[
+  {
+    "id": "en_five_minutes",
+    "label": "English · five-minute approval",
+    "transcript": "Remind me to call the office in five minutes.",
+    "voice": "eSpeak NG en-in",
+    "scenario": "approval",
+    "expected_action": "Call the office",
+    "expected_delay_minutes": 5,
+    "sha256": "3e63038f60f492be9d25a3cebf34b4847b31b26abde5b1249c454b86fb5bb24d"
+  },
+  {
+    "id": "en_decline",
+    "label": "English · five-minute decline",
+    "transcript": "Remind me to call the office in five minutes.",
+    "voice": "eSpeak NG en-in",
+    "scenario": "decline",
+    "expected_action": "Call the office",
+    "expected_delay_minutes": 5,
+    "sha256": "7edf796eeded092ceedf994e430f53bcf5d53e8828eaea058393600e1b419ac2"
+  },
+  {
+    "id": "en_correction",
+    "label": "English · corrected time",
+    "transcript": "Remind me to call the office in two hours, actually in three hours.",
+    "voice": "eSpeak NG en-in",
+    "scenario": "supported_correction",
+    "expected_action": "Call the office",
+    "expected_delay_minutes": 180,
+    "sha256": "cee85ed2300022be96f67e9b01efbb7506254363f2bc727c792c59cd16bae149"
+  },
+  {
+    "id": "en_relative",
+    "label": "English · name and time",
+    "transcript": "Remind me to call Riya in two hours.",
+    "voice": "eSpeak NG en-in",
+    "scenario": "call",
+    "expected_action": "Call Riya",
+    "expected_delay_minutes": 120,
+    "sha256": "5157602cb1c55c930c28502c3160cc9985a62c3a8f189abab4eff76dc6881a32"
+  },
+  {
+    "id": "hi_relative",
+    "label": "Hindi · medicine",
+    "transcript": "मुझे दो घंटे बाद दवाई लेनी है।",
+    "voice": "eSpeak NG hi",
+    "scenario": "medicine",
+    "expected_action": "Take medicine",
+    "expected_delay_minutes": 120,
+    "sha256": "cc2b3fce11fc4dd40df3a2f5522240de9cbc25554bef87db1db0f24f9f63dd0a"
+  },
+  {
+    "id": "hx_clock",
+    "label": "Hinglish · clock time",
+    "transcript": "Aaj shaam chhe baje mujhe electricity bill pay karna hai.",
+    "voice": "eSpeak NG hi",
+    "scenario": "unsupported_clock",
+    "expected_action": null,
+    "expected_delay_minutes": null,
+    "sha256": "bdec3c6cbd0da81979531ec4a31e36f296242d85eb17c8d110f3ef23a807b2c0"
+  },
+  {
+    "id": "hx_correction",
+    "label": "Hinglish · correction",
+    "transcript": "Mujhe Asha ko do ghante mein call karna hai, actually teen ghante mein.",
+    "voice": "eSpeak NG hi",
+    "scenario": "unsupported_correction",
+    "expected_action": null,
+    "expected_delay_minutes": null,
+    "sha256": "556d226e4ef3930bbfd121893dd07cd65f5133c79124b6cab8dfdf83ba6f2d30"
+  },
+  {
+    "id": "hx_negated",
+    "label": "Hinglish · negation",
+    "transcript": "Mujhe Asha ko call karne ka reminder mat dena.",
+    "voice": "eSpeak NG hi",
+    "scenario": "negated",
+    "expected_action": null,
+    "expected_delay_minutes": null,
+    "sha256": "f75fb7d2abb348f2af6d09e9bd52094337f9b11e1ebc91e26776bce772b21746"
+  },
+  {
+    "id": "en_reported",
+    "label": "English · reported speech",
+    "transcript": "Riya said she'll call at six this evening.",
+    "voice": "eSpeak NG en-in",
+    "scenario": "reported",
+    "expected_action": null,
+    "expected_delay_minutes": null,
+    "sha256": "232801dc3f97832c4dc8a1766292cf442a653585e915b5980ca4d95b664d4e7a"
+  },
+  {
+    "id": "silence",
+    "label": "Digital silence",
+    "transcript": "",
+    "voice": "digital silence",
+    "scenario": "silence",
+    "expected_action": null,
+    "expected_delay_minutes": null,
+    "sha256": "643f8a8dc8bd9c19225afffad2becfec5426180b3749cb208abdf1a6c8354efc"
+  }
+]

@@ -1,0 +1,20 @@
+checkpoint,round,replayed,run_failures,action_clips_pass,action_clips,strict_wer_pct,translit_wer_pct,hindi_translit_wer_pct,english_translit_wer_pct,hinglish_translit_wer_pct,median_s,slowest_s,median_rtf,peak_mib,nonspeech_with_words,status
+Oriserve Swift Q5_1,initial,15,0,4,10,70.3,50.5,,,,7.09,9.42,,195,2,Complete
+Shruti INT4,initial,15,0,2,10,28.0,27.3,,,,0.54,0.90,,63,2,Complete
+Qwen3-ASR-0.6B INT8,initial,15,0,2,10,27.3,27.0,,,,19.71,44.12,,1829,0,Complete
+Whisper Base multilingual Q5_1,initial,15,0,2,10,76.8,74.4,,,,11.46,88.08,,196,0,Complete
+AksharSTT v4 INT4,initial,15,0,1,10,27.0,26.6,,,,0.51,0.89,,63,2,Complete
+Nemotron 3.5 ASR Streaming 0.6B INT8,extension,15,0,4,10,38.2,37.2,12.7,59.4,38.6,11.06,14.72,1.14,788,0,Complete
+Trelis Tara Q5_1 Android lab build,extension,15,0,7,10,9.9,9.2,7.0,14.5,7.8,48.63,96.6,5.11,1556,2,Complete
+Swanada Mobile INT8,extension,15,0,0,10,87.4,86.7,85.9,87.0,86.9,11.29,14.76,1.19,619,1,Complete
+IndicConformer 120M Hindi INT8,extension,15,0,4,10,48.8,44.0,4.2,88.4,42.5,3.03,4.28,0.31,465,1,Complete
+IndicConformer 600M Hindi INT8,extension,15,0,4,10,46.4,45.7,5.6,100.0,39.9,8.55,10.95,0.88,804,1,Complete
+Meta Omnilingual ASR CTC 300M INT8,extension,15,0,2,10,44.4,43.7,18.3,47.8,53.6,6.88,11.91,0.71,682,0,Complete
+Vosk Small Hindi 0.22,extension,15,0,2,10,58.0,56.7,26.8,98.6,51.6,9.7,20.25,0.94,307,0,Complete
+Whisper Tiny multilingual,extension,15,0,1,10,78.2,76.8,98.6,21.7,91.5,7.48,27.51,1.3,172,1,Complete
+Whisper Small multilingual Q5_1,extension,14,1,3,10,57.3,55.6,43.7,20.3,77.1,51.48,91.1,7.07,463,1,Complete with run failures
+Oriserve Apex INT8,extension,15,0,5,10,67.9,47.8,71.8,26.1,46.4,25.72,38.39,2.61,1689,2,Complete
+Bodhan Indic-Transcribe Core INT8,extension,15,0,2,10,57.3,56.3,12.7,98.6,57.5,34.11,73.64,3.87,1653,2,Complete
+Bodhan Indic-Transcribe Flex INT8,extension,14,1,1,10,53.9,53.6,32.4,75.4,53.6,35.98,113.9,4.36,1651,2,Complete with run failures
+Maya Transcribe INT8 lab export,extension,15,0,5,10,24.2,22.9,5.6,49.3,19.0,24.0,43.06,2.65,1833,2,Complete
+Srota Qwen3-ASR 0.6B INT8 lab export,extension,15,0,2,10,54.6,54.3,19.7,27.5,82.4,23.74,78.38,2.69,1841,2,Complete

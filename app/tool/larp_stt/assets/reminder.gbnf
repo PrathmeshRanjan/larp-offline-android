@@ -1,0 +1,29 @@
+# GBNF grammar for the Larp reminder proposal. It guarantees a parseable object of the fixed shape and keeps
+# every value inside the ranges ReminderStructurer.java accepts, so a greedy decode can never produce output
+# that is rejected as unusable and then reproduced identically on retry. The Java validator stays the authority.
+# Bump ReminderStructurer.VERSION whenever this file changes.
+
+root ::= "{" ws "\"kind\"" ws ":" ws kind "," ws "\"owner\"" ws ":" ws owner "," ws "\"title\"" ws ":" ws short "," ws "\"action\"" ws ":" ws medium "," ws "\"when\"" ws ":" ws when "," ws "\"quote\"" ws ":" ws long "," ws "\"confidence\"" ws ":" ws confidence "," ws "\"reason\"" ws ":" ws note ws "}"
+
+kind ::= "\"reminder\"" | "\"none\""
+owner ::= "\"self\"" | "\"other\"" | "\"unknown\""
+confidence ::= "\"high\"" | "\"medium\"" | "\"low\""
+
+when ::= relative | clock | unknown
+relative ::= "{" ws "\"type\"" ws ":" ws "\"relative\"" "," ws "\"minutes\"" ws ":" ws minutes ws "}"
+clock ::= "{" ws "\"type\"" ws ":" ws "\"clock\"" "," ws "\"hour\"" ws ":" ws hour "," ws "\"minute\"" ws ":" ws minute "," ws "\"day_offset\"" ws ":" ws [01] ws "}"
+unknown ::= "{" ws "\"type\"" ws ":" ws "\"unknown\"" ws "}"
+
+# 0 to 9999; the validator turns out-of-range delays into a final "bounds" abstention, never a retry loop.
+minutes ::= "0" | [1-9] [0-9]{0,3}
+hour ::= [0-9] | [1] [0-9] | "2" [0-3]
+minute ::= [0-9] | [1-5] [0-9]
+
+# No control characters, no \b or \f escapes; lengths are counted in code points like the validator.
+char ::= [^"\\\x00-\x1F] | "\\" (["\\/nrt] | "u" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F])
+short ::= "\"" char{1,40} "\""
+medium ::= "\"" char{1,120} "\""
+long ::= "\"" char{1,200} "\""
+note ::= "\"" char{0,120} "\""
+
+ws ::= [ \t\n]?

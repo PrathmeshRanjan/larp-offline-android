@@ -1,0 +1,189 @@
+{
+  "runtime": [
+    {
+      "source": "next/tools/sherpa-onnx-v2.0.3-android-aarch64-termux-shared/bin/sherpa-onnx-offline",
+      "target": "libsherpa_runner.so",
+      "bytes": 1928824,
+      "sha256": "ae9ec2317dbcfe2f3331c1c0f9a05bef35939375b2677b9d074e1cac461b66fa"
+    },
+    {
+      "source": "next/tools/sherpa-onnx-v2.0.3-android-aarch64-termux-shared/lib/libonnxruntime.so",
+      "target": "libonnxruntime.so",
+      "bytes": 22249560,
+      "sha256": "33847ad43bffe204699fd4a27f7f3603452a8cdaf2f9a44983a0bc31ffcf2da1"
+    },
+    {
+      "source": "@cxx",
+      "target": "libc++_shared.so",
+      "bytes": 1423696,
+      "sha256": "05bef9d3901910c3ff8ab450b03bc8b28383d363a2290f2f7b9aed7331ea6ff7"
+    },
+    {
+      "source": "llama/b12927/llama-b12927/llama-completion",
+      "target": "libqwen_runner.so",
+      "bytes": 7200,
+      "sha256": "3b4f924f5cfc4ada1924c017ff615d55195b5d7acf674a813ac1842bec7497b3"
+    },
+    {
+      "source": "llama/b12927/llama-b12927/libllama-completion-impl.so",
+      "target": "libllama-completion-impl.so",
+      "bytes": 1425608,
+      "sha256": "9f5ecd9d22243179951f2787b81d64c7a55fd747f7f8ac3ec9188211d42fae29"
+    },
+    {
+      "source": "llama/b12927/llama-b12927/libllama-common.so",
+      "target": "libllama-common.so",
+      "bytes": 96706208,
+      "sha256": "21713c59e3d50eddeb35a904fff02fa9217eb352345987d338c7694599ac389d"
+    },
+    {
+      "source": "llama/b12927/llama-b12927/libllama.so",
+      "target": "libllama.so",
+      "bytes": 45012944,
+      "sha256": "0a49068e7e87845901823ec6fcb17b8104ba8a3ec097935d9ce85e6d10e4fff9"
+    },
+    {
+      "source": "llama/b12927/llama-b12927/libggml.so",
+      "target": "libggml.so",
+      "bytes": 4930328,
+      "sha256": "73648b45456d2b5045ec0a74cebeaf17dd3dd0cee8a6f0b6d3abab140be14820"
+    },
+    {
+      "source": "llama/b12927/llama-b12927/libggml-base.so",
+      "target": "libggml-base.so",
+      "bytes": 8650040,
+      "sha256": "cc2cab7da280152b0aaa502d3616afa94a996e374fafd1a387d9cdb553633cfe"
+    },
+    {
+      "source": "llama/b12927/llama-b12927/libggml-cpu-android_armv8.0_1.so",
+      "target": "libggml-cpu-android_armv8.0_1.so",
+      "bytes": 4991248,
+      "sha256": "07ee656db1d4f453e556ebceb8b1bf52fcf3c914550453ad220617f24dfbbbbf"
+    },
+    {
+      "source": "llama/b12927/llama-b12927/libggml-cpu-android_armv8.2_1.so",
+      "target": "libggml-cpu-android_armv8.2_1.so",
+      "bytes": 5259960,
+      "sha256": "068b9e78642df65cfce8047cb8eca8bab35c7bc7ec1195a9bfb1adc5156706aa"
+    },
+    {
+      "source": "llama/b12927/llama-b12927/libggml-cpu-android_armv8.2_2.so",
+      "target": "libggml-cpu-android_armv8.2_2.so",
+      "bytes": 5244616,
+      "sha256": "8676ec9921d9184fd0686b7db73668dff5174b86361aafe0ebe689cd92d986ec"
+    },
+    {
+      "source": "llama/b12927/llama-b12927/libggml-cpu-android_armv8.6_1.so",
+      "target": "libggml-cpu-android_armv8.6_1.so",
+      "bytes": 5355112,
+      "sha256": "941754fa21a386ce722d700a10f39b0a60538018a4cced06ad320714b95acb8b"
+    },
+    {
+      "source": "llama/b12927/llama-b12927/libggml-cpu-android_armv9.0_1.so",
+      "target": "libggml-cpu-android_armv9.0_1.so",
+      "bytes": 5421952,
+      "sha256": "8008450d96ab1e41657ac8bf8c5b9c2f7598c12a1ddf5bc9355e4fa60e76ad0b"
+    },
+    {
+      "source": "llama/b12927/llama-b12927/libggml-cpu-android_armv9.2_1.so",
+      "target": "libggml-cpu-android_armv9.2_1.so",
+      "bytes": 5421952,
+      "sha256": "b925d22cc91bd6a2203abf0dfe4b7ab430146a868e342180c9f46ad320fab914"
+    },
+    {
+      "source": "llama/b12927/llama-b12927/libggml-cpu-android_armv9.2_2.so",
+      "target": "libggml-cpu-android_armv9.2_2.so",
+      "bytes": 5421952,
+      "sha256": "33cb913bf7c07b60117245cb4833cd4ef1d224caf79fc156c1f1833b4e32e2e7"
+    }
+  ],
+  "models": {
+    "tara": {
+      "build": "5a7356eda46dbea09368144262888252fbb901fc38e82a6cec373b68f8bf2084",
+      "files": [
+        {
+          "source": "next/tara-sherpa/tara-encoder.int8.onnx",
+          "target": "tara-encoder.int8.onnx",
+          "bytes": 766590117,
+          "sha256": "b5a02231447774be313c7c162660213e725972d37e42b0a110903353ba02bb5e"
+        },
+        {
+          "source": "next/tara-sherpa/tara-decoder.int8.onnx",
+          "target": "tara-decoder.int8.onnx",
+          "bytes": 1008390918,
+          "sha256": "86d9c9e95cd19971f03b3c29fb13c8a80bdd3e80d9e54665e425d645bda20db0"
+        },
+        {
+          "source": "next/tara-sherpa/tara-tokens.txt",
+          "target": "tara-tokens.txt",
+          "bytes": 816730,
+          "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"
+        }
+      ]
+    },
+    "maya": {
+      "build": "07a67f6ef57b7323ad9f895cfc2f661f8cf3d3b14f1ebd4d9f45cf0562c1cc5f",
+      "files": [
+        {
+          "source": "assets/maya-int8/conv_frontend.onnx",
+          "target": "conv_frontend.onnx",
+          "bytes": 44148281,
+          "sha256": "2f6ef74395cae5d9eb54e93ad268076287a3b8b3a91d9d08688e8c4fbbb12a60"
+        },
+        {
+          "source": "assets/maya-int8/encoder.int8.onnx",
+          "target": "encoder.int8.onnx",
+          "bytes": 182491662,
+          "sha256": "8f331478510e3d5f3fbd0e2908e7179668a1bdf8a07080a691e2d34b5d7b502e"
+        },
+        {
+          "source": "assets/maya-int8/decoder.int8.onnx",
+          "target": "decoder.int8.onnx",
+          "bytes": 755661354,
+          "sha256": "42604009520b7b06ba0bacdf465f135752d2cd79a6b4dfde88f7bf6f7e33c484"
+        },
+        {
+          "source": "assets/maya-int8/tokenizer/added_tokens.json",
+          "target": "tokenizer/added_tokens.json",
+          "bytes": 1439,
+          "sha256": "eb67d63afc6ea21243fa7c54255e31d4367286506118a0b3178232491c323c50"
+        },
+        {
+          "source": "assets/maya-int8/tokenizer/merges.txt",
+          "target": "tokenizer/merges.txt",
+          "bytes": 1671853,
+          "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+        },
+        {
+          "source": "assets/maya-int8/tokenizer/tokenizer.json",
+          "target": "tokenizer/tokenizer.json",
+          "bytes": 11429653,
+          "sha256": "fe1fad59be22a41ee293363fcf95fdedbc7c93f3b49270b1d2e18bd1399a7a05"
+        },
+        {
+          "source": "assets/maya-int8/tokenizer/tokenizer_config.json",
+          "target": "tokenizer/tokenizer_config.json",
+          "bytes": 12401,
+          "sha256": "a4e974f1de7b1970384ac4a52a25b4e9d10e118e725e22307fdb3b7b16f09277"
+        },
+        {
+          "source": "assets/maya-int8/tokenizer/vocab.json",
+          "target": "tokenizer/vocab.json",
+          "bytes": 3080118,
+          "sha256": "97dfe4fe392c23cda68fe01c60babe50a57c894fc0cf44d02c4048ad283499c3"
+        }
+      ]
+    },
+    "qwen": {
+      "build": "ec4f712b6e5054e5740cc965da8a476e915e5e2b247a82ed44c7bcec193822e2",
+      "files": [
+        {
+          "source": "qwen/Qwen3-4B-Q4_K_M.gguf",
+          "target": "Qwen3-4B-Q4_K_M.gguf",
+          "bytes": 2497280256,
+          "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5"
+        }
+      ]
+    }
+  }
+}

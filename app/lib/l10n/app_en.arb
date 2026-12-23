@@ -1,0 +1,43 @@
+{
+  "@@locale": "en",
+  "edit": "Edit",
+  "@edit": {
+    "description": "Edit menu item label"
+  },
+  "somethingWentWrong": "Something went wrong! Please try again later.",
+  "@somethingWentWrong": {
+    "description": "Generic error message"
+  },
+  "done": "Done",
+  "@done": {
+    "description": "Status when download is done"
+  },
+  "saved": "Saved",
+  "@saved": {
+    "description": "Message shown when changes are saved"
+  },
+  "statusPending": "Pending",
+  "@statusPending": {
+    "description": "Import job status - pending"
+  },
+  "permissions": "Permissions",
+  "@permissions": {
+    "description": "Title for the permissions settings page"
+  },
+  "dreamReportScheduled": "Scheduled",
+  "@dreamReportScheduled": {
+    "description": "Label for a run started by the hourly schedule."
+  },
+  "reviewQuestionOutOfDate": "This question is out of date, so nothing changed.",
+  "@reviewQuestionOutOfDate": {
+    "description": "Neutral feedback when a Review answer conflicts with current data."
+  },
+  "reviewAccept": "Accept",
+  "@reviewAccept": {
+    "description": "Button/swipe label that accepts a proposal"
+  },
+  "reviewReject": "Reject",
+  "@reviewReject": {
+    "description": "Button/swipe label that rejects a proposal"
+  }
+}

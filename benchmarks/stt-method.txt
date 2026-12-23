@@ -1,0 +1,67 @@
+Larp offline Android STT benchmark
+
+The test device was a Motorola Edge 40 running Android 15. Each candidate
+received the same 15 staged 16 kHz mono PCM WAV files. The benchmark contains
+12 distinct speech clips, a noisy repeat, and two non-speech controls. The
+reference corpus is from one speaker. The recordings remained on the phone
+during the resumed benchmark.
+
+Airplane mode was on, Wi-Fi was off, and the phone had no active default
+network while inference ran. Network settings were restored between batches.
+Test runners used CPU with two worker threads where exposed. A fresh process
+and model session started for each clip, so median latency includes model
+loading. The median and peak RSS use the speech clips with a successful run.
+The 120-second per-clip timeout was applied to every extended candidate.
+The November 29 final Tara and Swanada runs enforce that cap on Android so
+a timed-out process cannot continue working during the following clip.
+
+Word error rate uses the 12 distinct speech clips. The folded score uses ICU
+Any-Latin plus accent folding and can still penalize script conventions,
+phonetic spellings, and digits versus words. A timed-out speech response
+contributes deletions. The paired noisy clip and non-speech controls are
+available in the utterance file. The action score requires all critical details
+of each of ten action-bearing clips to survive.
+
+IndicConformer packages use their fixed Hindi heads. Vosk uses its Small
+Hindi model. Stock Whisper Small and Tiny use automatic language detection.
+Apex uses the documented fixed English decoder setting for Roman Hinglish.
+Bodhan uses a fixed Hindi prompt, with native output for Core and mixed output
+for Flex. Maya and Srota use local INT8 ports made by matching 611 learned
+tensors from each public checkpoint to the compatible Sherpa Qwen3-ASR graph.
+Those are lab exports. Maya receives its fixed mixed-script style prompt.
+The experimental Maya runner uses automatic language handling.
+
+The original five rows are the preserved first-pilot summary. The extended
+utterance review includes each available reference, hypothesis, device timing,
+status code, and manual action-detail rationale. The results describe
+prerecorded replay on this phone. Live battery, thermal endurance, warm
+in-app latency, and multi-speaker generalization remain unmeasured.
+
+
+November 29 follow-up
+
+Nemotron uses Sherpa-ONNX v2.0.3 and the publisher’s multilingual Nemotron
+3.5 0.6B 560 ms INT8 transducer package. It uses automatic language and
+greedy decoding with endpointing disabled for full-clip replay. The CLI
+writes the completed transcript and token times to stderr. The score uses
+the final full-clip text. These load-inclusive file replays do not measure
+live streaming first-token latency.
+
+Trelis Tara uses a local Q5_1 quantization of the published BF16 weights.
+The Android CPU runner uses whisper.cpp v1.9.6 with automatic language,
+the published mixed-code token inserted directly after the language token,
+and greedy decoding without fallback. The runner covers the full fixture
+with a 256–1,024-frame encoder context in 128-frame increments, with at
+least 300 ms of padding. It reuses the first window's encoder output from
+automatic language detection. A 120-second fixed-context smoke-test timeout
+preceded this final configuration and is retained separately. Tara’s numbers
+apply to this build and runtime.
+
+Swanada uses the publisher’s v1.1.0 Mobile INT8 encoder, matching vocabulary,
+language heads and English adapter, analytical features, default denoising,
+automatic language detection, and codeSwitchEn enabled. Node.js 24.22.3
+runs the publisher's JavaScript SDK on Android with ONNX Runtime Web 1.31.1
+WASM CPU and two threads. This reads the staged audio and model files on the
+phone. Each measurement includes Node startup, model loading, and inference.
+The separate Chrome smoke-test log records the lock-screen interruption.
+All scored Swanada clips use the command-line runtime.

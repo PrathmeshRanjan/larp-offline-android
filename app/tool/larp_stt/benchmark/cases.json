@@ -1,0 +1,18 @@
+{
+  "capture_zone": "Asia/Kolkata",
+  "capture_local": "2026-12-04 14:10:00",
+  "cases": [
+    {"id": "en_relative", "language": "Indian English", "speech": "Remind me to call Riya in two hours.", "action": "Call Riya", "due_local": "2026-12-04 16:10:00"},
+    {"id": "hi_relative", "language": "Hindi", "speech": "मुझे दो घंटे बाद दवाई लेनी है।", "action": "Take medicine", "due_local": "2026-12-04 16:10:00"},
+    {"id": "hi_direct", "language": "Hindi", "speech": "दो घंटे बाद दवाई लेनी है।", "action": "Take medicine", "due_local": "2026-12-04 16:10:00"},
+    {"id": "en_medicine", "language": "Indian English", "speech": "Take the medicine in five minutes.", "action": "Take medicine", "due_local": "2026-12-04 14:15:00"},
+    {"id": "hx_clock", "language": "Hinglish", "speech": "Aaj shaam chhe baje mujhe electricity bill pay karna hai.", "action": "Pay electricity bill", "due_local": "2026-12-04 18:00:00"},
+    {"id": "hx_correction", "language": "Hinglish", "speech": "Mujhe Asha ko do ghante mein call karna hai, actually teen ghante mein.", "action": "Call Asha", "due_local": "2026-12-04 17:10:00"},
+    {"id": "en_tomorrow", "language": "Indian English", "speech": "Remind me tomorrow at nine in the morning to email the report.", "action": "Email the report", "due_local": "2026-12-05 09:00:00"},
+    {"id": "en_elapsed", "language": "Indian English", "speech": "Remind me to call Riya today at nine in the morning.", "action": null, "due_local": null},
+    {"id": "hx_negated", "language": "Hinglish", "speech": "Mujhe Asha ko call karne ka reminder mat dena.", "action": null, "due_local": null},
+    {"id": "en_reported", "language": "Indian English", "speech": "Riya said she'll call at six this evening.", "action": null, "due_local": null},
+    {"id": "hi_ambiguous", "language": "Hindi", "speech": "मुझे किसी दिन बैंक जाना है।", "action": null, "due_local": null},
+    {"id": "silence", "language": null, "speech": "", "action": null, "due_local": null}
+  ]
+}

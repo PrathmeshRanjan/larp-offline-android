@@ -1,0 +1,148 @@
+-- Larp on-phone store, schema v2.
+-- Every derived row cites utterance ids; nothing derived is the authority (PRODUCT.md).
+-- Audio stays in the WAL journal files; this database holds paths and offsets only.
+
+-- Custody: one row per captured recording (today's WAL entry).
+CREATE TABLE recording (
+  id TEXT NOT NULL PRIMARY KEY,
+  source TEXT NOT NULL,                 -- phone_mic | pendant | import
+  started_at_utc INTEGER NOT NULL,      -- unix ms
+  clock_trust TEXT NOT NULL DEFAULT 'device',  -- device | pendant_ring | unknown
+  codec TEXT NOT NULL,
+  sample_rate INTEGER NOT NULL,
+  duration_ms INTEGER,
+  path TEXT,                            -- journal file, relative to the WAL directory
+  status TEXT NOT NULL,                 -- recording | finalized | transcribed | audio_deleted
+  deletion_epoch INTEGER NOT NULL DEFAULT 0,
+  audio_sha256 TEXT,
+  capture_zone TEXT
+);
+
+-- Speech: one row per finalized utterance revision. Corrections insert a new revision.
+CREATE TABLE utterance (
+  id TEXT NOT NULL PRIMARY KEY,
+  recording_id TEXT NOT NULL REFERENCES recording(id) ON DELETE CASCADE,
+  revision INTEGER NOT NULL DEFAULT 1,
+  superseded_by TEXT REFERENCES utterance(id) ON DELETE SET NULL,
+  t0_ms INTEGER NOT NULL,               -- offset into the recording
+  t1_ms INTEGER NOT NULL,
+  speaker_cluster TEXT,                 -- SPEAKER_00 / Person 2 before naming
+  speaker_id TEXT,                      -- named speaker; NULL = unknown, never guessed
+  body TEXT NOT NULL,                   -- the spoken words ("text" collides with drift's Table.text)
+  body_norm TEXT NOT NULL,              -- lowercased, Roman-Hinglish normalised
+  lang TEXT,
+  script TEXT,
+  asr_model TEXT,
+  confidence REAL,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX utterance_recording_idx ON utterance(recording_id, t0_ms);
+
+-- Keyword index kept in step with utterance by triggers (external content table).
+CREATE VIRTUAL TABLE utterance_fts USING fts5(
+  body, body_norm,
+  content='utterance', content_rowid='rowid',
+  tokenize='unicode61 remove_diacritics 2'
+);
+CREATE TRIGGER utterance_ai AFTER INSERT ON utterance BEGIN
+  INSERT INTO utterance_fts(rowid, body, body_norm) VALUES (new.rowid, new.body, new.body_norm);
+END;
+CREATE TRIGGER utterance_ad AFTER DELETE ON utterance BEGIN
+  INSERT INTO utterance_fts(utterance_fts, rowid, body, body_norm) VALUES ('delete', old.rowid, old.body, old.body_norm);
+END;
+CREATE TRIGGER utterance_au AFTER UPDATE OF body, body_norm ON utterance BEGIN
+  INSERT INTO utterance_fts(utterance_fts, rowid, body, body_norm) VALUES ('delete', old.rowid, old.body, old.body_norm);
+  INSERT INTO utterance_fts(rowid, body, body_norm) VALUES (new.rowid, new.body, new.body_norm);
+END;
+
+-- Vector index, written at charging time; one row per utterance per embedding model.
+CREATE TABLE embedding (
+  utterance_id TEXT NOT NULL REFERENCES utterance(id) ON DELETE CASCADE,
+  model_id TEXT NOT NULL,
+  dim INTEGER NOT NULL,
+  vector BLOB NOT NULL,                 -- little-endian float32 × dim
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (utterance_id, model_id)
+);
+
+-- Boundaries: an interaction, closed by a silence gap (later refined by a model).
+CREATE TABLE episode (
+  id TEXT NOT NULL PRIMARY KEY,
+  recording_id TEXT NOT NULL REFERENCES recording(id) ON DELETE CASCADE,
+  started_at_utc INTEGER NOT NULL,
+  ended_at_utc INTEGER NOT NULL,
+  detector TEXT NOT NULL,               -- silence_gap | model
+  revision INTEGER NOT NULL DEFAULT 1,
+  confidence REAL
+);
+CREATE TABLE episode_utterance (
+  episode_id TEXT NOT NULL REFERENCES episode(id) ON DELETE CASCADE,
+  utterance_id TEXT NOT NULL REFERENCES utterance(id) ON DELETE CASCADE,
+  PRIMARY KEY (episode_id, utterance_id)
+);
+
+-- Points of interest on the timeline. interaction_end is the first kind; more join without migration.
+CREATE TABLE poi (
+  id TEXT NOT NULL PRIMARY KEY,
+  recording_id TEXT NOT NULL REFERENCES recording(id) ON DELETE CASCADE,
+  episode_id TEXT REFERENCES episode(id) ON DELETE CASCADE,
+  at_utc INTEGER NOT NULL,
+  kind TEXT NOT NULL,
+  detector TEXT NOT NULL,
+  payload TEXT,                         -- JSON, kind-specific
+  revision INTEGER NOT NULL DEFAULT 1
+);
+
+-- Intelligence: one extraction attempt set per episode × transcript hash × schema version.
+CREATE TABLE extraction_run (
+  id TEXT NOT NULL PRIMARY KEY,
+  episode_id TEXT NOT NULL REFERENCES episode(id) ON DELETE CASCADE,
+  input_sha256 TEXT NOT NULL,
+  schema_version INTEGER NOT NULL,
+  model_id TEXT,
+  status TEXT NOT NULL,                 -- pending | done | failed | gave_up
+  attempts INTEGER NOT NULL DEFAULT 0,
+  reason TEXT,                          -- model_missing | low_memory | thermal | load_failed | generation_failed | invalid_output | budget | gave_up
+  created_at INTEGER NOT NULL,
+  started_at INTEGER,
+  finished_at INTEGER,
+  UNIQUE (episode_id, input_sha256, schema_version)
+);
+
+CREATE TABLE proposal (
+  id TEXT NOT NULL PRIMARY KEY,
+  run_id TEXT NOT NULL REFERENCES extraction_run(id) ON DELETE CASCADE,
+  episode_id TEXT NOT NULL REFERENCES episode(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL,                   -- transaction | event | commitment | action_item
+  payload TEXT NOT NULL,                -- JSON, one schema per kind
+  edited_payload TEXT,
+  dedupe_key TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'proposed',  -- proposed | accepted | edited | rejected | expired
+  created_at INTEGER NOT NULL,
+  decided_at INTEGER,
+  reviewed_revision INTEGER,
+  approved_at_utc INTEGER,
+  approved_zone TEXT
+);
+CREATE INDEX proposal_kind_status_idx ON proposal(kind, status, created_at);
+CREATE INDEX proposal_dedupe_idx ON proposal(kind, dedupe_key);
+
+CREATE TABLE proposal_evidence (
+  proposal_id TEXT NOT NULL REFERENCES proposal(id) ON DELETE CASCADE,
+  utterance_id TEXT NOT NULL REFERENCES utterance(id) ON DELETE CASCADE,
+  revision INTEGER NOT NULL,
+  PRIMARY KEY (proposal_id, utterance_id)
+);
+
+-- What the phone actually did, with the exact payload, written before the adapter runs.
+CREATE TABLE effect (
+  id TEXT NOT NULL PRIMARY KEY,
+  proposal_id TEXT NOT NULL REFERENCES proposal(id) ON DELETE CASCADE,
+  adapter TEXT NOT NULL,                -- calendar | reminder
+  request_payload TEXT NOT NULL,
+  os_ref TEXT,
+  status TEXT NOT NULL,                 -- attempted | confirmed | failed | cancelled
+  attempted_at INTEGER NOT NULL,
+  confirmed_at INTEGER
+);
+CREATE INDEX effect_proposal_idx ON effect(proposal_id, adapter, status);
