@@ -1,5 +1,7 @@
 # Larp · Offline Android Speech Lab
 
+> This repository is a standalone engineering showcase. The official Larp product lives in a separate private repository.
+
 **From a spoken request to a notification, with the phone in airplane mode.**
 
 Larp is a phone-first personal AI prototype. This public lab takes a short
